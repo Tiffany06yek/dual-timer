@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#e7e1d4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Dual Timer" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Dual Timer</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e2422'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-size='12' font-family='ui-monospace,monospace' fill='%23fbf8f3'%3E20%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #e7e1d4;
+      --card: #fbf8f3;
+      --ink: #1e2422;
+      --muted: #5c564c;
+      --line: #e0d8ca;
+      --red: #c4272e;
+      --finished: #0d6b42;
+      --done-bg: #e4f3ea;
+      --paused: #8a5a12;
+      --running: #0f5f57;
+      --shadow: 0 18px 50px rgba(48, 38, 22, 0.08);
+      --sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121418;
+        --card: #1c2026;
+        --ink: #f4f0e6;
+        --muted: #c2b8a8;
+        --line: #313843;
+        --red: #ff6d73;
+        --finished: #7dcea5;
+        --done-bg: #1a3328;
+        --paused: #e2b56a;
+        --running: #8fd0c8;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+        color-scheme: dark;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    html, body, body * { touch-action: manipulation; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 0% -10%, rgba(255, 252, 247, 0.9), transparent 46%),
+        radial-gradient(ellipse at 100% 110%, rgba(207, 224, 214, 0.55), transparent 42%),
+        var(--bg);
+      line-height: 1.4;
+    }
+
+    .wrap {
+      width: min(1080px, 100%);
+      margin: 0 auto;
+      padding:
+        max(1.75rem, env(safe-area-inset-top))
+        max(1.15rem, env(safe-area-inset-right))
+        max(2.5rem, env(safe-area-inset-bottom))
+        max(1.15rem, env(safe-area-inset-left));
+    }
+
+    header.page {
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(2rem, 4vw, 2.65rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      align-items: stretch;
+    }
+
+    /* Side by side on iPad landscape and other wide landscape screens.
+       Portrait, including iPad portrait, stays stacked. */
+    @media (orientation: landscape) and (min-width: 1000px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 1.35rem 1.3rem 1.2rem;
+      min-width: 0;
+    }
+
+    .card-twenty { border-top: 4px solid #1f4f4b; }
+    .card-rounds { border-top: 4px solid #8c3f1e; }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2vw, 1.45rem);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .zh {
+      color: var(--muted);
+      font-weight: 560;
+    }
+
+    h2 .zh {
+      margin-left: 0.4rem;
+      font-size: 0.78em;
+      font-weight: 560;
+    }
+
+    .subline {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      min-height: 1.45em;
+      margin: 0.7rem 0 0;
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .subline .zh {
+      font-size: 0.86rem;
+      font-weight: 560;
+    }
+
+    .time {
+      margin: 0.7rem 0 0.45rem;
+      font-family: var(--mono);
+      font-size: clamp(3.4rem, 11vw, 6.4rem);
+      font-weight: 620;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    .time.urgent { color: var(--red); }
+
+    .time.done-word {
+      font-family: var(--sans);
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      font-weight: 720;
+      letter-spacing: -0.04em;
+      color: var(--finished);
+    }
+
+    .bar {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: var(--running);
+    }
+
+    .card.is-urgent .bar > span { background: var(--red); }
+    .card.is-finished .bar > span { background: var(--finished); }
+
+    .chips {
+      display: flex;
+      gap: 0.4rem;
+      margin: 0.85rem 0 0;
+    }
+
+    .chip {
+      flex: 1 1 0;
+      text-align: center;
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      padding: 0.38rem 0.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .chip.is-current {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--card);
+      font-weight: 700;
+    }
+
+    .chip.is-done {
+      background: var(--done-bg);
+      border-color: transparent;
+      color: var(--finished);
+    }
+
+    .status {
+      margin: 0.85rem 0 1rem;
+      min-height: 1.4em;
+      font-size: 0.98rem;
+      font-weight: 620;
+      color: var(--muted);
+    }
+
+    .status[data-phase="running"] { color: var(--running); }
+    .status[data-phase="paused"] { color: var(--paused); }
+    .status[data-phase="done"] { color: var(--red); }
+    .status[data-phase="finished"] { color: var(--finished); }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-top: auto;
+    }
+
+    .actions button:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    button {
+      appearance: none;
+      -webkit-appearance: none;
+      font: inherit;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      min-height: 64px;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button .zh {
+      margin-left: 0.3rem;
+      font-size: 0.78em;
+      font-weight: 560;
+    }
+
+    button.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--card);
+    }
+
+    button.primary .zh { color: inherit; opacity: 0.72; }
+
+    @media (hover: hover) {
+      button.primary:hover:not(:disabled) { filter: brightness(1.15); }
+      button:hover:not(:disabled):not(.primary) { background: rgba(0, 0, 0, 0.04); }
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+      background: rgba(30, 36, 34, 0.06);
+    }
+
+    button.primary:active:not(:disabled) {
+      background: #000;
+      color: var(--card);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--running);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    footer {
+      margin-top: 1.15rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer p { margin: 0; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button:active:not(:disabled) { transform: none; }
+    }
+
+    .time, h1, h2, .chip, .subline {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    @media (orientation: portrait) and (min-width: 700px) {
+      .card { padding: 1.6rem 1.5rem 1.45rem; }
+      .time { font-size: clamp(5rem, 14vw, 7.25rem); }
+      .time.done-word { font-size: clamp(3.5rem, 9vw, 5.6rem); }
+      .grid { gap: 1.35rem; }
+    }
+
+    @media (orientation: landscape) and (max-height: 860px) {
+      .wrap {
+        padding-top: max(0.85rem, env(safe-area-inset-top));
+        padding-bottom: max(1rem, env(safe-area-inset-bottom));
+      }
+      header.page { margin-bottom: 0.7rem; }
+      h1 { font-size: 1.85rem; }
+      .lead { font-size: 0.95rem; }
+      .card { padding: 1rem 1.1rem 1rem; }
+      .time {
+        margin: 0.35rem 0 0.3rem;
+        font-size: clamp(3.1rem, 6.4vw, 4.8rem);
+      }
+      .subline { margin-top: 0.4rem; }
+      .status { margin: 0.5rem 0 0.7rem; }
+      .chips { margin-top: 0.55rem; }
+      footer { margin-top: 0.7rem; }
+    }
+
+    @media (max-width: 560px) {
+      .actions { grid-template-columns: 1fr; }
+      button { white-space: normal; }
+    }
+
+    @media (max-width: 380px) {
+      .card { padding: 1.1rem 1rem 1rem; border-radius: 18px; }
+      h2 .zh { display: inline; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page">
+      <h1>Dual Timer</h1>
+      <p class="lead">Two independent countdowns. They follow the clock, so leaving this tab does not slow them down.</p>
+    </header>
+
+    <noscript>This timer needs JavaScript. Enable it and reload the page.</noscript>
+
+    <main class="grid">
+      <article class="card card-twenty" id="twenty" data-phase="idle">
+        <h2>20-Minute Timer <span class="zh">20分钟</span></h2>
+        <p class="subline">
+          <span>Single countdown</span>
+          <span class="zh">单次</span>
+        </p>
+        <p class="time" id="twenty-time">20:00</p>
+        <div class="bar" aria-hidden="true"><span id="twenty-bar"></span></div>
+        <p class="status" id="twenty-status" data-phase="idle">Ready</p>
+        <div class="actions">
+          <button class="primary" id="twenty-start" type="button">Start <span class="zh" aria-hidden="true">开始</span></button>
+          <button id="twenty-toggle" type="button" disabled>
+            <span class="label">Pause</span><span class="zh" aria-hidden="true">暂停</span>
+          </button>
+          <button id="twenty-reset" type="button">Reset <span class="zh" aria-hidden="true">重置</span></button>
+        </div>
+      </article>
+
+      <article class="card card-rounds" id="rounds" data-phase="idle">
+        <h2>3-Round Timer <span class="zh">三回合</span></h2>
+        <p class="subline">
+          <span id="round-label">Round 1 / 3</span>
+          <span class="zh" id="round-zh">第1回合</span>
+        </p>
+        <p class="time" id="round-time">04:00</p>
+        <div class="bar" aria-hidden="true"><span id="round-bar"></span></div>
+        <div class="chips" id="round-chips">
+          <span class="chip is-current">4:00</span>
+          <span class="chip">5:00</span>
+          <span class="chip">5:00</span>
+        </div>
+        <p class="status" id="round-status" data-phase="idle">Ready</p>
+        <div class="actions">
+          <button class="primary" id="round-start" type="button">Start <span class="zh" aria-hidden="true">开始</span></button>
+          <button id="round-toggle" type="button" disabled>
+            <span class="label">Pause</span><span class="zh" aria-hidden="true">暂停</span>
+          </button>
+          <button id="round-reset" type="button">Reset <span class="zh" aria-hidden="true">重置</span></button>
+          <button id="round-next" type="button">Next Round <span class="zh" aria-hidden="true">跳过</span></button>
+        </div>
+      </article>
+    </main>
+
+    <p id="live" class="sr-only" aria-live="polite"></p>
+
+    <footer>
+      <p>Digits turn red in the last 30 seconds, and a short beep plays at zero. While a timer is running, the page asks the device to keep the screen awake.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Remaining time is derived from an end timestamp (Date.now), not from
+    // counting interval ticks, so a background tab still finishes on time.
+    (function () {
+      "use strict";
+
+      var TWENTY = 20 * 60 * 1000;
+      var ROUNDS = [4 * 60 * 1000, 5 * 60 * 1000, 5 * 60 * 1000];
+      var URGENT_MS = 30 * 1000;
+
+      var twenty = {
+        remaining: TWENTY,
+        endAt: null,
+        phase: "idle"
+      };
+
+      var rounds = {
+        index: 0,
+        remaining: ROUNDS[0],
+        endAt: null,
+        phase: "idle"
+      };
+
+      var audioCtx = null;
+      var audioUnlocked = false;
+      var nextBeepAt = 0;
+      var lastLive = "";
+      var wakeLock = null;
+      var wakePending = false;
+
+      var twentyCard = document.getElementById("twenty");
+      var twentyTime = document.getElementById("twenty-time");
+      var twentyBar = document.getElementById("twenty-bar");
+      var twentyStatus = document.getElementById("twenty-status");
+      var twentyStart = document.getElementById("twenty-start");
+      var twentyToggle = document.getElementById("twenty-toggle");
+      var twentyReset = document.getElementById("twenty-reset");
+
+      var roundsCard = document.getElementById("rounds");
+      var roundLabel = document.getElementById("round-label");
+      var roundZh = document.getElementById("round-zh");
+      var roundTime = document.getElementById("round-time");
+      var roundBar = document.getElementById("round-bar");
+      var roundChips = document.getElementById("round-chips").children;
+      var roundStatus = document.getElementById("round-status");
+      var roundStart = document.getElementById("round-start");
+      var roundToggle = document.getElementById("round-toggle");
+      var roundReset = document.getElementById("round-reset");
+      var roundNext = document.getElementById("round-next");
+      var live = document.getElementById("live");
+
+      function now() {
+        return Date.now();
+      }
+
+      function format(ms) {
+        var totalSeconds = Math.ceil(Math.max(0, ms) / 1000);
+        var minutes = Math.floor(totalSeconds / 60);
+        var seconds = totalSeconds % 60;
+        return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+      }
+
+      // iOS Safari will not play a later beep unless the audio context is
+      // created and resumed inside a user gesture. The first tap unlocks it.
+      function unlockAudio(fromGesture) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        try {
+          if (!audioCtx) {
+            if (!fromGesture) return null;
+            audioCtx = new AC();
+          }
+        } catch (err) {
+          return null;
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(function () {});
+        }
+        if (fromGesture && !audioUnlocked) {
+          try {
+            var buffer = audioCtx.createBuffer(1, 1, audioCtx.sampleRate || 22050);
+            var source = audioCtx.createBufferSource();
+            source.buffer = buffer;
+            source.connect(audioCtx.destination);
+            if (typeof source.start === "function") source.start(0);
+            else if (typeof source.noteOn === "function") source.noteOn(0);
+            audioUnlocked = true;
+          } catch (err) {
+            audioUnlocked = false;
+          }
+        }
+        return audioCtx;
+      }
+
+      function beep() {
+        var ctx = unlockAudio(false);
+        if (!ctx) return;
+        var when = Math.max(ctx.currentTime, nextBeepAt);
+        nextBeepAt = when + 0.34;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(740, when);
+        osc.frequency.setValueAtTime(988, when + 0.09);
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.exponentialRampToValueAtTime(0.2, when + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, when + 0.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(when);
+        osc.stop(when + 0.32);
+      }
+
+      function announce(message) {
+        if (message === lastLive) return;
+        lastLive = message;
+        live.textContent = message;
+      }
+
+      function finishTwenty() {
+        twenty.remaining = 0;
+        twenty.endAt = null;
+        twenty.phase = "done";
+        beep();
+        announce("20-minute timer finished");
+      }
+
+      function tickTwenty() {
+        if (twenty.phase !== "running") return;
+        var left = twenty.endAt - now();
+        if (left <= 0) finishTwenty();
+        else twenty.remaining = left;
+      }
+
+      function completeRound(overshoot) {
+        beep();
+        if (rounds.index >= ROUNDS.length - 1) {
+          rounds.remaining = 0;
+          rounds.endAt = null;
+          rounds.phase = "finished";
+          announce("3-round timer finished");
+          return;
+        }
+        rounds.index += 1;
+        var duration = ROUNDS[rounds.index];
+        if (overshoot < duration) {
+          rounds.remaining = duration - overshoot;
+          rounds.endAt = now() + rounds.remaining;
+          announce("Round " + (rounds.index + 1) + " of 3");
+          return;
+        }
+        completeRound(overshoot - duration);
+      }
+
+      function tickRounds() {
+        if (rounds.phase !== "running") return;
+        var left = rounds.endAt - now();
+        if (left > 0) {
+          rounds.remaining = left;
+          return;
+        }
+        completeRound(-left);
+      }
+
+      function setToggle(button, phase) {
+        var label = button.querySelector(".label");
+        var hint = button.querySelector(".zh");
+        var paused = phase === "paused";
+        label.textContent = paused ? "Resume" : "Pause";
+        hint.textContent = paused ? "继续" : "暂停";
+        button.disabled = phase !== "running" && phase !== "paused";
+      }
+
+      function ratio(remaining, duration) {
+        if (duration <= 0) return 0;
+        var value = 1 - remaining / duration;
+        if (value < 0) return 0;
+        if (value > 1) return 1;
+        return value;
+      }
+
+      function renderTwenty() {
+        twentyTime.textContent = format(twenty.remaining);
+        var urgent = twenty.phase !== "idle" && twenty.remaining <= URGENT_MS;
+        twentyTime.classList.toggle("urgent", urgent);
+        twentyCard.classList.toggle("is-urgent", urgent && twenty.phase !== "done");
+        twentyCard.dataset.phase = twenty.phase;
+        twentyBar.style.width = (ratio(twenty.remaining, TWENTY) * 100) + "%";
+        var status = {
+          idle: "Ready",
+          running: "Running",
+          paused: "Paused",
+          done: "Time's up"
+        }[twenty.phase];
+        twentyStatus.textContent = status;
+        twentyStatus.dataset.phase = twenty.phase;
+        twentyStart.disabled = twenty.phase !== "idle";
+        setToggle(twentyToggle, twenty.phase);
+      }
+
+      function renderRounds() {
+        var finished = rounds.phase === "finished";
+        roundLabel.textContent = "Round " + (finished ? 3 : rounds.index + 1) + " / 3";
+        roundZh.textContent = finished ? "已完成" : "第" + (rounds.index + 1) + "回合";
+        roundTime.classList.toggle("done-word", finished);
+        if (finished) {
+          roundTime.textContent = "Finished";
+          roundTime.classList.remove("urgent");
+        } else {
+          roundTime.textContent = format(rounds.remaining);
+          roundTime.classList.toggle(
+            "urgent",
+            rounds.phase !== "idle" && rounds.remaining > 0 && rounds.remaining <= URGENT_MS
+          );
+        }
+        var urgent = !finished && rounds.phase !== "idle" && rounds.remaining > 0 && rounds.remaining <= URGENT_MS;
+        roundsCard.classList.toggle("is-urgent", urgent);
+        roundsCard.classList.toggle("is-finished", finished);
+        roundsCard.dataset.phase = rounds.phase;
+        var duration = ROUNDS[rounds.index];
+        roundBar.style.width = (finished ? 100 : ratio(rounds.remaining, duration) * 100) + "%";
+        for (var i = 0; i < roundChips.length; i++) {
+          roundChips[i].classList.toggle("is-done", finished || i < rounds.index);
+          roundChips[i].classList.toggle("is-current", !finished && i === rounds.index);
+        }
+        var status = {
+          idle: "Ready",
+          running: "Running",
+          paused: "Paused",
+          finished: "All rounds complete"
+        }[rounds.phase];
+        roundStatus.textContent = status;
+        roundStatus.dataset.phase = rounds.phase;
+        roundStart.disabled = rounds.phase !== "idle";
+        setToggle(roundToggle, rounds.phase);
+        roundNext.disabled = finished;
+      }
+
+      function timersRunning() {
+        return twenty.phase === "running" || rounds.phase === "running";
+      }
+
+      function syncWakeLock() {
+        if (!timersRunning()) {
+          if (wakeLock) {
+            var current = wakeLock;
+            wakeLock = null;
+            current.release().catch(function () {});
+          }
+          return;
+        }
+        if (wakeLock || wakePending) return;
+        if (!navigator.wakeLock || document.visibilityState !== "visible") return;
+        var request;
+        try {
+          request = navigator.wakeLock.request("screen");
+        } catch (err) {
+          return;
+        }
+        wakePending = true;
+        request.then(function (sentinel) {
+          wakePending = false;
+          if (!timersRunning() || document.visibilityState !== "visible") {
+            sentinel.release().catch(function () {});
+            return;
+          }
+          wakeLock = sentinel;
+          sentinel.addEventListener("release", function () {
+            if (wakeLock === sentinel) wakeLock = null;
+            // iOS drops the lock when the tab is hidden. Try again shortly
+            // if a timer is still running, without spinning if the request fails.
+            if (timersRunning() && document.visibilityState === "visible") {
+              setTimeout(syncWakeLock, 1000);
+            }
+          });
+        }).catch(function () {
+          wakePending = false;
+        });
+      }
+
+      function render() {
+        renderTwenty();
+        renderRounds();
+        syncWakeLock();
+      }
+
+      function tick() {
+        tickTwenty();
+        tickRounds();
+        render();
+      }
+
+      function startTwenty() {
+        unlockAudio(true);
+        if (twenty.phase !== "idle") return;
+        twenty.endAt = now() + twenty.remaining;
+        twenty.phase = "running";
+        announce("20-minute timer started");
+        render();
+      }
+
+      function toggleTwenty() {
+        unlockAudio(true);
+        if (twenty.phase === "running") {
+          var left = twenty.endAt - now();
+          if (left <= 0) finishTwenty();
+          else {
+            twenty.remaining = left;
+            twenty.endAt = null;
+            twenty.phase = "paused";
+            announce("20-minute timer paused");
+          }
+        } else if (twenty.phase === "paused") {
+          twenty.endAt = now() + twenty.remaining;
+          twenty.phase = "running";
+          announce("20-minute timer resumed");
+        }
+        render();
+      }
+
+      function resetTwenty() {
+        unlockAudio(true);
+        twenty.remaining = TWENTY;
+        twenty.endAt = null;
+        twenty.phase = "idle";
+        announce("20-minute timer reset");
+        render();
+      }
+
+      function startRounds() {
+        unlockAudio(true);
+        if (rounds.phase !== "idle") return;
+        rounds.endAt = now() + rounds.remaining;
+        rounds.phase = "running";
+        announce("Round " + (rounds.index + 1) + " of 3 started");
+        render();
+      }
+
+      function toggleRounds() {
+        unlockAudio(true);
+        if (rounds.phase === "running") {
+          var left = rounds.endAt - now();
+          if (left <= 0) completeRound(-left);
+          else {
+            rounds.remaining = left;
+            rounds.endAt = null;
+            rounds.phase = "paused";
+            announce("3-round timer paused");
+          }
+        } else if (rounds.phase === "paused") {
+          rounds.endAt = now() + rounds.remaining;
+          rounds.phase = "running";
+          announce("3-round timer resumed");
+        }
+        render();
+      }
+
+      function resetRounds() {
+        unlockAudio(true);
+        rounds.index = 0;
+        rounds.remaining = ROUNDS[0];
+        rounds.endAt = null;
+        rounds.phase = "idle";
+        announce("3-round timer reset");
+        render();
+      }
+
+      function nextRound() {
+        unlockAudio(true);
+        if (rounds.phase === "finished") return;
+        var wasRunning = rounds.phase === "running";
+        if (rounds.index >= ROUNDS.length - 1) {
+          rounds.remaining = 0;
+          rounds.endAt = null;
+          rounds.phase = "finished";
+          announce("3-round timer finished");
+          render();
+          return;
+        }
+        rounds.index += 1;
+        rounds.remaining = ROUNDS[rounds.index];
+        if (wasRunning) {
+          rounds.endAt = now() + rounds.remaining;
+          rounds.phase = "running";
+        } else {
+          rounds.endAt = null;
+        }
+        announce("Skipped to round " + (rounds.index + 1) + " of 3");
+        render();
+      }
+
+      twentyStart.addEventListener("click", startTwenty);
+      twentyToggle.addEventListener("click", toggleTwenty);
+      twentyReset.addEventListener("click", resetTwenty);
+      roundStart.addEventListener("click", startRounds);
+      roundToggle.addEventListener("click", toggleRounds);
+      roundReset.addEventListener("click", resetRounds);
+      roundNext.addEventListener("click", nextRound);
+
+      document.addEventListener("pointerdown", function () { unlockAudio(true); }, true);
+      document.addEventListener("touchstart", function () { unlockAudio(true); }, { capture: true, passive: true });
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible") unlockAudio(false);
+        tick();
+      });
+      window.addEventListener("pageshow", function () {
+        unlockAudio(false);
+        tick();
+      });
+      setInterval(tick, 100);
+      render();
+    })();
+  </script>
+</body>
+</html>
